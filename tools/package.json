@@ -1,0 +1,6 @@
+{
+  "name": "dungeon-venture-art",
+  "private": true,
+  "scripts": { "bake": "node bake-art.cjs" },
+  "devDependencies": { "@napi-rs/canvas": "0.1.100" }
+}

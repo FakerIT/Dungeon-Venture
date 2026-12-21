@@ -1,0 +1,47 @@
+<div id="copper-season" lang="zh-CN">
+ <header>
+  <div class="gs-brand"><svg viewBox="0 0 20 20" width="25" height="25" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ba7938" d="M8 1h4v3h3v2h2v7h2v4H1v-4h2V6h2V4h3zM8 17h4v2H8z"/><path fill="#ffd989" d="M9 2h2v3h3v2h1v6h2v2H3v-2h2V7h1V5h3zM2 14h15v2H2z"/><path fill="#fffae0" d="M7 6h3v2H8v3H6V8h1z"/></svg>勇闯地下城</div>
+  <span class="gs-turn"></span><span class="gs-phase"></span>
+  <span class="gs-score"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h6v2h2v2h2v7h-2v2h-2v1H5v-1H3v-2H1V5h2V3h2z" fill="#b06c2b"/><path d="M5 1h6v2h2v2h1v6h-2v2H4v-2H2V5h1V3h2z" fill="#ffcf58"/><path d="M6 4h4v6H6z" fill="#dd8e29"/><path d="M4 3h6v1H5v3H4z" fill="#fff4ac"/></svg><b></b></span>
+  <button class="gs-audio" aria-label="切换音效" aria-pressed="false">音效 关</button><button class="gs-help" aria-expanded="false">玩法</button>
+ </header>
+ <div class="gs-guide" hidden>
+  <strong>前五回合，试着赚到 180 金。</strong> 每位勇者平安离开收 5 金。挑战结束仍可继续经营。
+  <p>每轮抽两间房和两只怪，手牌与地图都会保留。点手牌，再点地块。同一格能放一间房和一只怪，勇者先战斗再使用房间。替换时旧牌退回手里。</p>
+  <p>修路或拆路可连续拖动，也可依次点两个地块。移动会交换整格内容，道路留在原位。收回会先取回怪物。点左上角头像能预览路线。</p>
+  <p>骑士选最短路，盗贼最多多走四步去开宝箱。勇者血量不高于一半才会买药。每轮怪物和宝箱只结算一次。战斗时选中勇者可摇铃挡下一击。</p>
+  <div><button class="gs-restart">重新开局</button><button class="gs-export" title="保存文件后拖到 Godot 版游戏窗口导入">导出至 Godot</button><button class="gs-dismiss">知道了</button></div>
+ </div>
+ <div class="gs-field">
+  <canvas class="gs-scene" aria-label="等距地牢，可放置房间与怪物、修路和观看探险"></canvas>
+  <div class="gs-targets" role="group" aria-label="地牢位置"></div>
+  <div class="gs-hud">
+   <div class="gs-team">
+    <button data-follow="0"><canvas width="90" height="84" aria-hidden="true"></canvas><span></span></button>
+    <button data-follow="1"><canvas width="90" height="84" aria-hidden="true"></canvas><span></span></button>
+   </div>
+   <div class="gs-zoom"><button class="gs-smaller" aria-label="缩小">−</button><button class="gs-reset">全景</button><button class="gs-larger" aria-label="放大">＋</button></div>
+  </div>
+  <div class="gs-label" hidden></div>
+ </div>
+ <section class="gs-plan">
+  <div class="gs-bar" role="group" aria-label="建造工具">
+   <button data-tool="move">移动</button><button data-tool="build">修路</button><button data-tool="erase">拆路</button><button data-tool="take">收回</button>
+   <button class="gs-undo">撤销</button><button class="gs-clear">清空</button>
+   <button class="gs-go primary">开门探险 <span>▶</span></button>
+  </div>
+  <div class="gs-line"><strong>我的手牌</strong><span class="gs-tip" role="status"></span></div>
+  <div class="gs-hand" role="group" aria-label="房间与怪物"></div>
+ </section>
+ <section class="gs-watch" hidden>
+  <div class="gs-bar">
+   <button class="gs-back">返回布置</button><button class="gs-pause">暂停</button><button class="gs-speed">1×</button>
+   <span class="gs-earn"></span><button class="gs-bell primary"></button>
+  </div>
+  <div class="gs-note">点头像跟随勇者，摇铃可抵挡下一击。每轮一次。</div>
+ </section>
+ <section class="gs-finish" hidden>
+  <div class="gs-result" role="status"><strong></strong><span></span><button class="gs-next primary">下一回合 · 抽牌</button></div>
+  <div class="gs-log"></div>
+ </section>
+</div>

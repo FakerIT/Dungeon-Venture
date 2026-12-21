@@ -1,0 +1,145 @@
+#copper-vault{--sun:#f3c378;--pale:#faeaca;--ink:#101522;--muted:#b4b8cb;--line:#474453;--step:#283144;--rune:#7acff8;box-sizing:border-box;container-type:inline-size;color:var(--pale);background:linear-gradient(130deg,#171e30,#111521 90%);border:1px solid #685944;box-shadow:0 6px 26px #02040a4d,inset 0 0 0 3px #0a0c14;border-radius:9px;width:100%;font:15px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;position:relative;isolation:isolate;overflow:hidden;font-variant-numeric:tabular-nums}
+#copper-vault *{box-sizing:border-box}
+#copper-vault [hidden]{display:none!important}
+#copper-vault button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+#copper-vault :is(.cv-deck,.cv-header) button{appearance:none;min-height:40px;font-size:14px;font-weight:600;line-height:1.25;transition:filter .13s;background:linear-gradient(#2c374c,#1b2334);color:#e1e7f4;border:1px solid #505b72;box-shadow:inset 0 1px #ffffff12,0 2px #080d18;border-radius:5px;padding:7px clamp(8px,2.1cqw,24px);white-space:nowrap}
+#copper-vault button:not(:disabled):hover{filter:brightness(1.18)}
+#copper-vault button:disabled{opacity:.46;cursor:default}
+#copper-vault button:focus-visible{outline:2px solid #f8d493;outline-offset:2px}
+#copper-vault .cv-header{display:flex;align-items:center;gap:16px;min-height:50px;padding:8px 17px;border-bottom:1px solid #78613c}
+#copper-vault .cv-brand{display:flex;gap:9px;align-items:center;font:bold 19px/1.2 STKaiti,KaiTi,serif;letter-spacing:.11em;color:#ffdc90}
+#copper-vault .cv-where{color:var(--muted);font-size:13px;border-left:1px solid #514e56;padding-left:16px}
+#copper-vault .cv-header .cv-sound{margin-left:auto;font-size:12px;min-height:32px;padding:4px 11px;background:#1b2230;border-color:#393f50;color:#bfc7d5}
+#copper-vault .cv-header .cv-sound[aria-pressed=true]{color:#ffe2a9}
+#copper-vault .cv-stage{position:relative;background:#10111e;aspect-ratio:16/9}
+#copper-vault .cv-screen{display:block;width:100%;height:100%;image-rendering:pixelated}
+#copper-vault .cv-player{position:absolute;top:4%;left:2.7%;width:clamp(110px,21cqw,220px);text-shadow:0 1px 3px #000;font-size:clamp(11px,1.75cqw,17px);font-weight:bold}
+#copper-vault .cv-identity{display:flex;justify-content:space-between;align-items:center}
+#copper-vault .cv-meter{height:clamp(7px,1.2cqw,14px);border:1px solid #ae9274;background:#210f1a;margin:4px 0;padding:1px;box-shadow:0 0 0 1px #090c16}
+#copper-vault .cv-meter>div{background:linear-gradient(#ff9890,#da4048 36%,#b8364b);height:100%;transition:width .2s}
+#copper-vault .cv-coins{color:#ffe6a3}
+#copper-vault .cv-mini{position:absolute;right:2.6%;top:4%;width:clamp(66px,14cqw,144px);background:#0d1022c9;border:1px solid #998a6880;border-radius:5px}
+#copper-vault .cv-message{position:absolute;left:0;right:0;bottom:3.3%;font-size:clamp(11px,1.95cqw,20px);font-weight:600;text-shadow:0 2px 5px #060817;text-align:center;color:#fff1cd}
+#copper-vault .cv-deck{padding:14px 16px 12px;border-top:1px solid #685a44}
+#copper-vault .cv-prep,#copper-vault .cv-watch,#copper-vault .cv-heros{display:flex;align-items:center;gap:9px}
+#copper-vault .cv-heros{gap:5px;margin-right:auto}
+#copper-vault .cv-deck button[aria-pressed=true]{background:#344560;border-color:var(--rune);color:#daefff}
+#copper-vault .cv-deck [data-hero=rogue][aria-pressed=true]{border-color:#edb866;color:#ffe4aa;background:#493625}
+#copper-vault .cv-mark{display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:var(--rune);margin-right:10px;border:1px solid #dfecff80}
+#copper-vault [data-hero=rogue] .cv-mark{background:#f0b858}
+#copper-vault .cv-deck button.cv-gold{border-color:#f6c86f;box-shadow:inset 0 1px #ffeec0,0 2px #805337;background:linear-gradient(#fadd96,#e9a955);color:#312013;min-width:24%}
+#copper-vault .cv-map{margin-right:auto}
+#copper-vault .cv-tip{font-size:13px;margin-top:10px;color:var(--muted);line-height:1.55}
+#copper-vault .cv-planning{padding:14px 16px 0}
+#copper-vault .cv-routes{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:11px 0;font-size:13px}
+#copper-vault .cv-caps{color:var(--muted)}
+#copper-vault .cv-report{padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;border-top:1px solid #554733;background:#222436cc}
+#copper-vault .cv-report strong{color:#fdd793}
+#copper-vault .cv-report span{font-size:13px;color:#d5d2cc}
+@container(max-width:575px){
+ #copper-vault .cv-header{gap:9px;min-height:44px;padding:6px 8px}
+ #copper-vault .cv-brand{font-size:15px;letter-spacing:0;gap:5px}
+ #copper-vault .cv-where{font-size:11px;padding-left:8px}
+ #copper-vault .cv-header .cv-sound{font-size:11px;padding:4px 6px}
+ #copper-vault .cv-planning{padding:10px 5px 0}
+ #copper-vault .cv-deck{padding:10px 7px}
+ #copper-vault .cv-deck button{min-height:41px;font-size:12px;padding:5px 6px}
+ #copper-vault .cv-deck .cv-mark{display:none}
+ #copper-vault .cv-prep,#copper-vault .cv-watch{gap:5px}
+ #copper-vault .cv-prep>button,#copper-vault .cv-watch>button{flex-grow:1}
+ #copper-vault .cv-heros{flex-grow:1}
+ #copper-vault .cv-heros button{flex:1}
+ #copper-vault .cv-tip,#copper-vault .cv-routes{font-size:12px}
+ #copper-vault .cv-routes{padding:8px 5px}
+ #copper-vault .cv-report{padding:8px 9px}
+}
+@container(max-width:380px){#copper-vault .cv-brand svg{display:none}#copper-vault .cv-header{gap:6px}#copper-vault .cv-where{padding-left:6px}}
+#copper-vault .cv-modes{display:flex;gap:3px;margin-left:auto}
+#copper-vault .cv-header .cv-sound{margin-left:0}
+#copper-vault .cv-modes button{min-height:32px;font-size:13px;padding:5px 16px;color:#d9e3ec}
+#copper-vault .cv-modes button[aria-pressed=true]{border-color:#bb915a;background:#4b3926;color:var(--pale)}
+#copper-vault .cv-modes button:disabled{opacity:.6}
+#copper-vault .cv-sky{display:block;width:100%;height:100%;touch-action:none;cursor:zoom-in;image-rendering:pixelated}
+#copper-vault .cv-sky.cv-close{cursor:grab}
+#copper-vault .cv-zoom{position:absolute;bottom:2.7%;right:1.65%;display:flex;align-items:center;gap:4px}
+#copper-vault .cv-zoom button,#copper-vault .cv-score button{background:#0c1222dc;border:1px solid #72748a96;min-width:34px;height:33px;color:#ebf1ff;border-radius:4px;font:600 13px/1 "Microsoft YaHei",system-ui,sans-serif;padding:0 10px;box-shadow:0 1px 2px #0a0c1698}
+#copper-vault .cv-zoom button:is(.cv-minus,.cv-plus){font-size:17px;padding:0 5px}
+#copper-vault .cv-zoom button:disabled{opacity:.45}
+#copper-vault .cv-pausemark{position:absolute;bottom:3.4%;left:3%;font-size:clamp(12px,1.85cqw,18px);font-weight:bold;color:#ffebc7;text-shadow:0 1px 3px #000;pointer-events:none}
+#copper-vault .cv-score{position:absolute;top:2.5%;left:1.6%;right:1.6%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#copper-vault .cv-tabs{display:flex;gap:6px;pointer-events:auto}
+#copper-vault .cv-tabs button{font-weight:normal}
+#copper-vault .cv-tabs button:first-child{--accent:#7ed8ff}
+#copper-vault .cv-tabs button[data-kind=rogue]{--accent:#ffd080}
+#copper-vault .cv-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#copper-vault .cv-earn{color:#ffe092;text-shadow:0 1px 3px #070611;font-size:clamp(12px,1.8cqw,19px);font-weight:bold;padding:3px 8px}
+#copper-vault .cv-coins,#copper-vault .cv-player{display:none}
+#copper-vault .cv-mini{top:14%;right:2%}
+#copper-vault .cv-message{font-size:clamp(11px,1.7cqw,17px);padding:0 16%;pointer-events:none}
+#copper-vault [data-hero="both"][aria-pressed=true]{border-color:#f4c07c;color:#ffdf99;background:#493625}
+#copper-vault .cv-watch .cv-bell{min-width:28%}
+#copper-vault .cv-routes{align-items:flex-start;gap:4px}
+#copper-vault .cv-lineup{white-space:pre-line}
+#copper-vault .cv-report span{white-space:pre-line}
+#copper-vault .cv-modes[hidden]+.cv-sound{margin-left:auto}
+@container(max-width:620px){
+ #copper-vault .cv-where{display:none}
+ #copper-vault .cv-modes button{padding:4px 10px;font-size:12px}
+ #copper-vault .cv-score{top:4px;left:5px;right:5px}
+ #copper-vault .cv-earn{font-size:11px;padding:2px 4px}
+ #copper-vault .cv-zoom{bottom:4px;gap:2px}
+ #copper-vault .cv-zoom button,#copper-vault .cv-score button{font-size:11px;padding:0 6px;height:29px;min-width:30px}
+ #copper-vault .cv-prep{flex-wrap:wrap}
+ #copper-vault .cv-prep .cv-heros{width:100%;order:0}
+ #copper-vault .cv-deck .cv-heros button{min-height:34px}
+ #copper-vault .cv-deck .cv-mark{display:inline-block;margin-right:6px;width:7px;height:7px}
+ #copper-vault .cv-message{padding:0 8%;font-size:11px}
+ #copper-vault .cv-mini{top:18%;width:54px}
+ #copper-vault .cv-watch .cv-bell{min-width:0}
+}
+@media(pointer:coarse){
+ #copper-vault .cv-zoom button,#copper-vault .cv-score button{min-width:36px;min-height:34px}
+}
+#copper-vault .cv-angle{position:relative;min-width:0;aspect-ratio:16/9;overflow:hidden}
+#copper-vault .cv-angle>span{display:none}
+#copper-vault .cv-stage.cv-pair{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#292e42}
+#copper-vault .cv-pair .cv-angle>span{display:block;position:absolute;left:8px;bottom:7px;font-weight:bold;font-size:12px;color:#fff2d1;background:#111524bb;border:1px solid #deb56855;border-radius:4px;padding:3px 9px;pointer-events:none}
+#copper-vault .cv-pair .cv-score{position:static;grid-column:1/-1;grid-row:1;padding:5px 12px;background:#141a28}
+#copper-vault .cv-pair .cv-zoom{bottom:6px;right:8px}
+#copper-vault .cv-pair .cv-pausemark{top:10px;left:46%;bottom:auto;font-size:13px}
+#copper-vault .cv-modes button{padding:5px clamp(9px,1.5cqw,17px)}
+#copper-vault .cv-modes{gap:4px}
+@container(max-width:760px){
+ #copper-vault .cv-where{display:none}
+ #copper-vault .cv-header{gap:8px}
+}
+@container(max-width:680px){
+ #copper-vault .cv-stage.cv-pair{grid-template-columns:minmax(0,1fr)}
+ #copper-vault .cv-pair .cv-pausemark{top:52px;left:auto;right:8px}
+ #copper-vault .cv-pair .cv-angle>span{font-size:11px;left:5px;bottom:4px}
+}
+@container(max-width:510px){
+ #copper-vault .cv-header{display:grid;grid-template-columns:1fr auto;padding:7px 8px 9px;gap:6px}
+ #copper-vault .cv-modes{grid-column:1/-1;grid-row:2;width:100%;display:flex;gap:4px}
+ #copper-vault .cv-modes button{flex:auto;padding:4px 6px;font-size:12px;min-height:35px}
+ #copper-vault .cv-header .cv-sound{grid-column:2;grid-row:1}
+ #copper-vault .cv-brand svg{display:inline-block;width:20px;height:20px}
+ #copper-vault .cv-pair .cv-score{padding:4px}
+}
+#copper-vault .cv-prep .cv-clash{border-color:#84714c;color:#ffdb92}
+@container(max-width:720px){
+ #copper-vault .cv-prep{flex-wrap:wrap;gap:6px}
+ #copper-vault .cv-prep button{padding-inline:8px;flex-grow:1}
+ #copper-vault .cv-prep .cv-heros{flex-grow:1}
+}
+@container(max-width:620px){
+ #copper-vault .cv-stage:not(.cv-pair):has(.cv-angle:not([hidden])){aspect-ratio:auto;display:flex;flex-direction:column}
+ #copper-vault .cv-stage:not(.cv-pair):has(.cv-angle:not([hidden])) .cv-score{position:static;padding:4px 6px;order:-1;background:#141a28}
+ #copper-vault .cv-stage:not(.cv-pair):has(.cv-angle:not([hidden])) .cv-zoom{left:5px;right:auto}
+ #copper-vault .cv-stage:not(.cv-pair):has(.cv-angle:not([hidden])) .cv-pausemark{left:auto;right:7px;top:42px;bottom:auto}
+}
+@media(pointer:coarse){
+ #copper-vault :is(.cv-header,.cv-deck,.cv-score,.cv-zoom) button{min-height:44px;min-width:44px}
+ #copper-vault .cv-deck .cv-heros button{min-height:44px}
+ #copper-vault .cv-stage:not(.cv-pair):has(.cv-angle:not([hidden])) .cv-pausemark{top:56px}
+}
